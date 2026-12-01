@@ -1,6 +1,6 @@
 module
 
-public def topK {α : Type}
+public def List.topK {α : Type}
   (k : Nat) (cmp : α → α → Bool) (xs : List α)
   : List α :=
 
@@ -12,3 +12,10 @@ public def topK {α : Type}
 
   xs.foldl (init := []) fun acc x =>
     (insertTop x acc).take k
+
+public def Array.topK {α : Type}
+    (k : Nat) (cmp : α → α → Bool) (xs : Array α)
+    : Array α :=
+  xs.toList
+    |>.topK k cmp
+    |>.toArray

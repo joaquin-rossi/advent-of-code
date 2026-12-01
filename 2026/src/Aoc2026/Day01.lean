@@ -4,24 +4,24 @@ public import Aoc2026.Core
 import Aoc2026.Help
 import Std.Data.HashMap
 
-abbrev Prepared := List (Nat × Nat)
+abbrev Prepared := Array (Nat × Nat)
 
-def prepare (i: String) : Prepared :=
+def prepare (i : String) : Prepared :=
   i.lines
   |>.fold (init := (∅ : Std.HashMap Nat Nat)) (fun acc l =>
     let x := l.toNat!
     acc.insert x (acc.getD x 0 + 1))
-  |>.toList
+  |>.toArray
 
-def silver (i: Prepared) :=
+def silver (i : Prepared) :=
   i
-    |> topK 3 (·.2 ≥ ·.2)
+    |>.topK 3 (·.2 ≥ ·.2)
     |>.map Prod.fst
     |>.prod
 
-def gold (i: Prepared) :=
+def gold (i : Prepared) :=
   i
-    |> topK 3 (·.2 ≤ ·.2)
+    |>.topK 3 (·.2 ≤ ·.2)
     |>.map Prod.fst
     |>.prod
 
