@@ -3,16 +3,19 @@ module
 public import Aoc2026.Core
 
 abbrev Input := String
+abbrev Prepared := Input
 
 def parse (i: String) : Input :=
   i
 
-def silver (_i: Input) :=
+def silver (_i: Prepared) :=
   0
 
-def gold (_i: Input) :=
+def gold (_i: Prepared) :=
   0
 
-public def dayNM : Day := .parsed parse
-  -- (silver := silver)
-  -- (gold := gold)
+public def dayNM : Day where
+  σ := Prepared
+  prepare := parse
+  -- silver := silver
+  -- gold := gold
