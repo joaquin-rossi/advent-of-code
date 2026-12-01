@@ -3,9 +3,11 @@ module
 import Std.Data.HashMap
 import Aoc2026.Core
 import Aoc2026.Day00
+import Aoc2026.Day01
 
 def days : Std.HashMap Nat Day := .ofList [
   (0, day0),
+  (1, day1),
 ]
 
 def runPart (name : String) (part : Option DayPart) (input : String) : IO Unit :=
