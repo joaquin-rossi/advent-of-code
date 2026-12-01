@@ -1,0 +1,18 @@
+module
+
+public import Aoc2026.Core
+
+abbrev Input := String
+
+def parse (i: String) : Input :=
+  i
+
+def silver (_i: Input) :=
+  0
+
+def gold (_i: Input) :=
+  0
+
+public def dayNM : Day := .parsed parse
+  -- (silver := silver)
+  -- (gold := gold)
