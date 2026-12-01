@@ -3,6 +3,7 @@ version = "0.1.0"
 keywords = ["math"]
 defaultTargets = ["Aoc2026", "aoc-2026"]
 srcDir = "src"
+buildType = "release"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
@@ -17,7 +18,9 @@ rev = "v4.37.0-rc1"
 [[lean_lib]]
 name = "Aoc2026"
 globs = ["Aoc2026.+"]
+moreLeancArgs = ["-march=native"]
 
 [[lean_exe]]
 name = "aoc-2026"
 root = "Main"
+moreLeancArgs = ["-march=native"]
