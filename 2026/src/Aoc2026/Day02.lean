@@ -1,7 +1,7 @@
 module
 
-public import Aoc2026.Core
 import Std.Data.HashMap
+public import Aoc2026.Core
 
 namespace Day02
 
@@ -37,7 +37,7 @@ theorem steps_lands : ∀ a b : Color, a + Fin.ofNat _ (steps a b) = b := by
 
 def silver (i : Prepared) :=
   i
-    |>.foldl (init := (start, 0)) (fun (old, out) new =>
+    |>.foldl (init := (start, 0)) (λ (old, out) new =>
       (new, out + steps old new)
     )
     |>.snd
@@ -52,11 +52,11 @@ def silver (i : Prepared) :=
 #guard silver (prepare (example_input "02-h")) == 23
 
 def gold (i : Prepared) :=
-  let m := i.foldl (init := (∅ : Std.HashMap Color Nat)) fun acc x =>
+  let m := i.foldl (init := (∅ : Std.HashMap Color Nat)) λ acc x =>
     acc.insert x (acc.getD x 0 + 1)
 
   let order := (Array.finRange Color.count).map (start - ·)
-  let i' := order.flatMap fun x => Array.replicate (m.getD x 0) x
+  let i' := order.flatMap λ x => Array.replicate (m.getD x 0) x
 
   silver i'
 

@@ -1,7 +1,7 @@
 module
 
-public import Aoc2026.Core
 import Std.Data.HashMap
+public import Aoc2026.Core
 
 namespace Day01
 
@@ -9,7 +9,7 @@ abbrev Prepared := Array (Nat × Nat)
 
 def prepare (i : String) : Prepared :=
   i.lines
-  |>.fold (init := (∅ : Std.HashMap Nat Nat)) (fun acc l =>
+  |>.fold (init := (∅ : Std.HashMap Nat Nat)) (λ acc l =>
     let x := l.toNat!
     acc.insert x (acc.getD x 0 + 1))
   |>.toArray
@@ -21,7 +21,7 @@ def topK {α : Type} (k : Nat) (cmp : α → α → Bool) (xs : Array α) : List
       if cmp x y then x :: y :: ys
       else y :: insertTop x ys
 
-  xs.foldl (init := []) fun acc x =>
+  xs.foldl (init := []) λ acc x =>
     (insertTop x acc).take k
 
 def silver (i : Prepared) :=
