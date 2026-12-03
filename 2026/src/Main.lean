@@ -4,10 +4,12 @@ import Std.Data.HashMap
 import Aoc2026.Core
 import Aoc2026.Day00
 import Aoc2026.Day01
+import Aoc2026.Day02
 
 def days : Std.HashMap Nat Day := .ofList [
   (0, day0),
   (1, day1),
+  (2, day2),
 ]
 
 def runPart {σ : Type} (name : String) (part : Option (DayPart σ)) (input : σ) : IO Unit :=

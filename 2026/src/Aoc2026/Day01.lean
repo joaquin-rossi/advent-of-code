@@ -1,7 +1,6 @@
 module
 
 public import Aoc2026.Core
-import Aoc2026.Help
 import Std.Data.HashMap
 
 abbrev Prepared := Array (Nat × Nat)
@@ -13,15 +12,25 @@ def prepare (i : String) : Prepared :=
     acc.insert x (acc.getD x 0 + 1))
   |>.toArray
 
+def topK {α : Type} (k : Nat) (cmp : α → α → Bool) (xs : Array α) : List α :=
+  let rec insertTop (x : α) : List α → List α
+    | [] => [x]
+    | y :: ys =>
+      if cmp x y then x :: y :: ys
+      else y :: insertTop x ys
+
+  xs.foldl (init := []) fun acc x =>
+    (insertTop x acc).take k
+
 def silver (i : Prepared) :=
   i
-    |>.topK 3 (·.2 ≥ ·.2)
+    |> topK 3 (·.2 ≥ ·.2)
     |>.map Prod.fst
     |>.prod
 
 def gold (i : Prepared) :=
   i
-    |>.topK 3 (·.2 ≤ ·.2)
+    |> topK 3 (·.2 ≤ ·.2)
     |>.map Prod.fst
     |>.prod
 
