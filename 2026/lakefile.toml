@@ -1,19 +1,13 @@
 name = "aoc-2026"
 version = "0.1.0"
-keywords = ["math"]
 defaultTargets = ["Aoc2026", "aoc-2026"]
 srcDir = "src"
 buildType = "release"
 
 [leanOptions]
 pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
 relaxedAutoImplicit = false
-maxSynthPendingDepth = 3
-
-[[require]]
-name = "batteries"
-scope = "leanprover-community"
-rev = "v4.37.0-rc1"
 
 [[lean_lib]]
 name = "Aoc2026"

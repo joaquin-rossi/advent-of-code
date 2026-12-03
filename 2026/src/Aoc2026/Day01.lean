@@ -3,6 +3,8 @@ module
 public import Aoc2026.Core
 import Std.Data.HashMap
 
+namespace Day01
+
 abbrev Prepared := Array (Nat × Nat)
 
 def prepare (i : String) : Prepared :=
@@ -28,14 +30,20 @@ def silver (i : Prepared) :=
     |>.map Prod.fst
     |>.prod
 
+#guard silver (prepare (example_input "01")) == 186276
+
 def gold (i : Prepared) :=
   i
     |> topK 3 (·.2 ≤ ·.2)
     |>.map Prod.fst
     |>.prod
 
-public def day1 : Day where
+#guard gold (prepare (example_input "01")) == 193050
+
+public def day : Day where
   σ := Prepared
   prepare := prepare
   silver := silver
   gold := gold
+
+end Day01

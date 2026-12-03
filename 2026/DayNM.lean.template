@@ -2,6 +2,8 @@ module
 
 public import Aoc2026.Core
 
+namespace DayNM
+
 abbrev Prepared := String
 
 def prepare (i : String) : Prepared :=
@@ -10,11 +12,17 @@ def prepare (i : String) : Prepared :=
 def silver (_i : Prepared) :=
   0
 
+#guard silver (prepare (example_input "NM")) == 0
+
 def gold (_i : Prepared) :=
   0
 
-public def dayNM : Day where
+#guard gold (prepare (example_input "NM")) == 0
+
+public def day : Day where
   σ := Prepared
   prepare := prepare
   -- silver := silver
   -- gold := gold
+
+end DayNM
